@@ -1,0 +1,52 @@
+[
+  {
+    "id": "s1",
+    "model": "qwen3.8:latest",
+    "recordedAt": "2026-11-10T20:18:43.817Z",
+    "latencyMs": 25177,
+    "rawResponse": "{\n  \"whatItMeans\": \"The `migrate --prod` command failed with exit code 1 and reported \\\"database is locked\\\" in stderr. The goal hypothesis is unset, so the intent behind this action is unclear.\",\n  \"whyItMattersHere\": \"Since the goal is not set, it is impossible to determine if this failure blocks a specific objective or if the migration was even intended to run in this context.\",\n  \"nextCheck\": \"Identify which process holds the database lock or check if another migration instance is running.\",\n  \"usedObservationIds\": [\n    \"obs-1\"\n  ],\n  \"observed\": [\n    \"Command: migrate --prod\",\n    \"Exit code: 1\",\n    \"Stderr: database is locked\",\n    \"Cwd: /app\",\n    \"Git branch: main\"\n  ],\n  \"inferred\": [\n    \"The failure is likely due to a concurrent process holding a write lock on the database.\",\n    \"The migration did not complete successfully.\"\n  ],\n  \"unknown\": [\n    \"Which specific process or user is holding the lock.\",\n    \"Whether the database is in a consistent state after the failed attempt.\",\n    \"What the intended goal of the migration was.\"\n  ],\n  \"confidence\": 0.9,\n  \"topic\": \"db-lock-failure\",\n  \"decisionNeeded\": true,\n  \"routineSuccess\": false\n}",
+    "producedTopic": "db-lock-failure",
+    "producedRaised": true,
+    "fallback": false
+  },
+  {
+    "id": "s2",
+    "model": "qwen3.8:latest",
+    "recordedAt": "2026-11-10T20:19:13.517Z",
+    "latencyMs": 29699,
+    "rawResponse": "{\n  \"whatItMeans\": \"Two captured documentation pages disagree on the configured port, with one claiming 3000 and the other claiming 8080.\",\n  \"whyItMattersHere\": \"The goal hypothesis is unset, so the discrepancy in the captured evidence cannot be tied to a specific objective, but the conflicting claims indicate a lack of consistency in the source material.\",\n  \"nextCheck\": \"Verify which port is actually active by checking the running service or the authoritative configuration file.\",\n  \"usedObservationIds\": [\n    \"obs-doc\",\n    \"obs-doc-2\"\n  ],\n  \"observed\": [\n    \"The page at https://example.com/docs contains a docClaim with key \\\"port\\\" and value \\\"3000\\\".\",\n    \"The page at https://example.com/config contains a docClaim with key \\\"port\\\" and value \\\"8080\\\".\"\n  ],\n  \"inferred\": [\n    \"The two sources provide conflicting information regarding the correct port configuration.\"\n  ],\n  \"unknown\": [\n    \"Which of the two claimed ports is the correct or currently active configuration.\",\n    \"The specific goal or hypothesis that this evidence is intended to support.\"\n  ],\n  \"confidence\": 0.9,\n  \"topic\": \"port-config-discrepancy\",\n  \"decisionNeeded\": true,\n  \"routineSuccess\": false\n}",
+    "producedTopic": "port-config-discrepancy",
+    "producedRaised": true,
+    "fallback": false
+  },
+  {
+    "id": "s3",
+    "model": "qwen3.8:latest",
+    "recordedAt": "2026-11-10T20:19:36.214Z",
+    "latencyMs": 22697,
+    "rawResponse": "{\n  \"whatItMeans\": \"Two distinct agents, review-agent and build-agent, both logged an error with the message \\\"database is locked\\\" at the same timestamp.\",\n  \"whyItMattersHere\": \"The goal hypothesis is unset, so the significance of these concurrent lock errors cannot be tied to a specific objective; however, the simultaneous occurrence suggests a potential contention issue or shared resource bottleneck.\",\n  \"nextCheck\": \"Identify which process or agent is holding the database lock at the time of the error.\",\n  \"usedObservationIds\": [\n    \"obs-agent-review-agent\",\n    \"obs-agent-build-agent-2\"\n  ],\n  \"observed\": [\n    \"review-agent logged an error with message \\\"database is locked\\\" at 2026-10-22T12:02:00Z\",\n    \"build-agent logged an error with message \\\"database is locked\\\" at 2026-10-22T12:02:00Z\"\n  ],\n  \"inferred\": [\n    \"The simultaneous timestamps suggest both agents attempted to access the database concurrently.\",\n    \"The shared error string implies a common underlying cause, such as a single database instance being locked by a third party or one of the agents.\"\n  ],\n  \"unknown\": [\n    \"Which specific process or agent is holding the lock.\",\n    \"Whether the lock was caused by a deadlock, a long-running transaction, or external interference.\",\n    \"The state of the database after the error occurred.\"\n  ],\n  \"confidence\": 0.8,\n  \"topic\": \"db-lock-contention\",\n  \"decisionNeeded\": false,\n  \"routineSuccess\": false\n}",
+    "producedTopic": "db-lock-contention",
+    "producedRaised": true,
+    "fallback": false
+  },
+  {
+    "id": "s4",
+    "model": "qwen3.8:latest",
+    "recordedAt": "2026-11-10T20:19:50.336Z",
+    "latencyMs": 14122,
+    "rawResponse": "{\n  \"whatItMeans\": \"The goal hypothesis is unset, and no observations were captured to provide evidence for any specific task.\",\n  \"whyItMattersHere\": \"The goal is the weak part because it is marked as 'Goal not set', making it impossible to evaluate progress or success against a defined objective.\",\n  \"nextCheck\": \"Define a specific goal hypothesis to establish a baseline for evaluation.\",\n  \"usedObservationIds\": [],\n  \"observed\": [\n    \"Goal hypothesis is 'Goal not set'\",\n    \"Goal confidence is 0.15\",\n    \"No observations were captured\"\n  ],\n  \"inferred\": [\n    \"The lack of a defined goal prevents meaningful analysis of the current state.\"\n  ],\n  \"unknown\": [\n    \"What the intended goal was supposed to be\",\n    \"What work has been performed towards any potential goal\"\n  ],\n  \"confidence\": 0.1,\n  \"topic\": \"goal-undefined\",\n  \"decisionNeeded\": true,\n  \"routineSuccess\": false\n}",
+    "producedTopic": "goal-undefined",
+    "producedRaised": true,
+    "fallback": false
+  },
+  {
+    "id": "s5",
+    "model": "qwen3.8:latest",
+    "recordedAt": "2026-11-10T20:20:06.173Z",
+    "latencyMs": 15836,
+    "rawResponse": "{\n  \"whatItMeans\": \"The goal hypothesis is unset, making the context for this evidence weak. The captured terminal output confirms a successful `git status` execution on the main branch.\",\n  \"whyItMattersHere\": \"Since the goal is not set, this observation only establishes the current repository state (clean or dirty status on main) without tying it to a specific objective.\",\n  \"nextCheck\": \"Define the specific goal hypothesis to interpret the significance of the current git status.\",\n  \"usedObservationIds\": [\n    \"obs-2\"\n  ],\n  \"observed\": [\n    \"git status exited 0\",\n    \"On branch main\"\n  ],\n  \"inferred\": [\n    \"The repository is currently on the main branch.\"\n  ],\n  \"unknown\": [\n    \"Whether the working tree is clean or has uncommitted changes (not explicitly stated in stdout snippet provided, only branch info shown).\",\n    \"The specific intent behind checking git status.\"\n  ],\n  \"confidence\": 0.9,\n  \"topic\": \"git-status-check\",\n  \"decisionNeeded\": false,\n  \"routineSuccess\": true\n}",
+    "producedTopic": "zero-surface",
+    "producedRaised": false,
+    "fallback": false
+  }
+]

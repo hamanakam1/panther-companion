@@ -14,6 +14,8 @@ export class OllamaReasoner implements Reasoner {
   private readonly model: string;
   private readonly fallbackToLocal: boolean;
   private template: string | null = null;
+  /** Raw text returned by the last successful generate() call, for recording eval fixtures. */
+  public lastRawResponse: string | null = null;
 
   constructor(url: string, model: string, options: { fallbackToLocal: boolean }) {
     if (!isLoopbackUrl(url)) throw new Error("Ollama must use a local loopback URL.");
@@ -31,6 +33,7 @@ export class OllamaReasoner implements Reasoner {
     const prompt = this.promptTemplate(input);
     try {
       const text = await this.generate(prompt);
+      this.lastRawResponse = text;
       const parsed = this.parseJson(text);
       const knownIds = new Set(input.observations.map(observation => observation.id));
       if (parsed && parsed.usedObservationIds.every(id => knownIds.has(id))

@@ -12,6 +12,7 @@
     "build": "node scripts/sync-version.mjs && tsc -p tsconfig.json && mkdir -p dist/surface && cp surface/card.html dist/surface/card.html && cp src/electron/preload.cjs dist/src/electron/preload.cjs",
     "test": "npm run build && node --test dist/test/*.test.js",
     "eval": "npm run build && node dist/eval/run.js",
+    "record-ollama-eval": "npm run build && node scripts/record-ollama-eval.mjs",
     "serve": "node dist/src/cli.js serve",
     "electron": "electron .",
     "start": "npm run build && electron .",
